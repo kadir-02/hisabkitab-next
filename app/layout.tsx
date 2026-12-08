@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
-import { SWRegister } from "../components/pwa/sw-register";
-import { OfflineScreen } from "@/components/pwa/offline-screen";
+import { SWRegister } from "../components/apk/sw-register";
+import { OfflineScreen } from "@/components/apk/offline-screen";
+import { AppStatusBar } from "@/components/apk/status-bar";
 
 export const metadata: Metadata = {
   title: "HisabKitab · Tiffin Ledger",
@@ -26,6 +27,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="font-body">
         <AppShell>
+          <AppStatusBar />
           <SWRegister />
           <OfflineScreen />
           {children}
