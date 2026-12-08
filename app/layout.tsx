@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
+import { SWRegister } from "../components/pwa/sw-register";
+import { OfflineScreen } from "@/components/pwa/offline-screen";
 
 export const metadata: Metadata = {
   title: "HisabKitab · Tiffin Ledger",
-  description: "Track tiffin attendance, pricing and monthly billing — the bahi-khata way.",
+  description:
+    "Track tiffin attendance, pricing and monthly billing — the bahi-khata way.",
 };
 
 export const viewport: Viewport = {
@@ -14,11 +17,19 @@ export const viewport: Viewport = {
   themeColor: "#f7f1df",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body className="font-body">
-        <AppShell>{children}</AppShell>
+        <AppShell>
+          <SWRegister />
+          <OfflineScreen />
+          {children}
+        </AppShell>
       </body>
     </html>
   );
