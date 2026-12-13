@@ -10,6 +10,9 @@ import {
   FileBarChart2,
 } from "lucide-react";
 import { cx } from "@/lib/utils";
+import { vibrate } from "@/lib/haptics";
+
+
 
 const TABS = [
   { href: "/", label: "Home", icon: LayoutGrid },
@@ -36,6 +39,7 @@ export default function BottomNav() {
             <li key={href}>
               <Link
                 href={href}
+                onClick={() => vibrate("light")}
                 className="flex flex-col items-center justify-center gap-1 py-2.5 tap-scale"
               >
                 <Icon

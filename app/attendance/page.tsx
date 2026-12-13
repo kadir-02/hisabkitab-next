@@ -15,6 +15,7 @@ import CustomerAttendanceRow from "@/components/CustomerAttendanceRow";
 import Spinner from "@/components/Spinner";
 import EmptyState from "@/components/EmptyState";
 import { UtensilsCrossed } from "lucide-react";
+import { vibrate } from "@/lib/haptics";
 
 function key(userId: string, meal: Meal) {
   return `${userId}|${meal}`;
@@ -79,6 +80,7 @@ export default function AttendancePage() {
 
     try {
       if (typeId === null) {
+        vibrate("light");
         if (existing) {
           await AttendanceApi.remove(existing.id);
           setRecords((prev) => {
@@ -88,6 +90,7 @@ export default function AttendancePage() {
           });
         }
       } else if (!existing) {
+        vibrate("medium");
         const created = await AttendanceApi.create({
           user_id: customerId,
           date,

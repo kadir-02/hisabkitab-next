@@ -11,6 +11,7 @@ import Spinner from "@/components/Spinner";
 import EmptyState from "@/components/EmptyState";
 import CustomerDetailModal from "@/components/CustomerDetailModal";
 import { ChevronRight, ReceiptText } from "lucide-react";
+import { vibrate } from "@/lib/haptics";
 
 export default function ReportsPage() {
   const [preset, setPreset] = useState<PresetKey>("month");
@@ -43,6 +44,7 @@ export default function ReportsPage() {
           to={to}
           preset={preset}
           onChange={(next) => {
+            vibrate("light");
             setPreset(next.preset);
             setFrom(next.from);
             setTo(next.to);
@@ -58,17 +60,41 @@ export default function ReportsPage() {
         )}
 
         {error && !loading && (
-          <p className="text-sm text-brand-dark bg-brand/10 rounded-lg px-3 py-2 mt-3">{error}</p>
+          <p className="text-sm text-brand-dark bg-brand/10 rounded-lg px-3 py-2 mt-3">
+            {error}
+          </p>
         )}
 
         {summary && !loading && (
           <div className="flex flex-col gap-5 mt-2">
             <div className="grid grid-cols-2 gap-3">
-              <StatCard label="Total tiffins" value={String(summary.total_tiffins)} big accent="brand" />
-              <StatCard label="Total amount" value={formatCurrency(summary.total_amount)} big accent="brand" />
-              <StatCard label="Full" value={String(summary.by_type.FULL)} accent="full" />
-              <StatCard label="Half" value={String(summary.by_type.HALF)} accent="half" />
-              <StatCard label="Chapati" value={String(summary.by_type.CHAPATI)} accent="chapati" />
+              <StatCard
+                label="Total tiffins"
+                value={String(summary.total_tiffins)}
+                big
+                accent="brand"
+              />
+              <StatCard
+                label="Total amount"
+                value={formatCurrency(summary.total_amount)}
+                big
+                accent="brand"
+              />
+              <StatCard
+                label="Full"
+                value={String(summary.by_type.FULL)}
+                accent="full"
+              />
+              <StatCard
+                label="Half"
+                value={String(summary.by_type.HALF)}
+                accent="half"
+              />
+              <StatCard
+                label="Chapati"
+                value={String(summary.by_type.CHAPATI)}
+                accent="chapati"
+              />
             </div>
 
             <div>
@@ -76,25 +102,44 @@ export default function ReportsPage() {
                 Daily breakdown
               </h2>
               {summary.daily.length === 0 ? (
-                <p className="text-xs text-ink-faint">No entries in this range.</p>
+                <p className="text-xs text-ink-faint">
+                  No entries in this range.
+                </p>
               ) : (
                 <div className="bg-white/50 rounded-card border border-ink/10 overflow-hidden max-h-64 overflow-y-auto">
                   <table className="w-full text-sm">
                     <thead className="sticky top-0 bg-paper-dark/90">
                       <tr className="text-[11px] uppercase text-ink-faint border-b border-ink/10">
-                        <th className="text-left font-medium py-2 px-3">Date</th>
+                        <th className="text-left font-medium py-2 px-3">
+                          Date
+                        </th>
                         <th className="text-left font-medium py-2 px-3">Day</th>
-                        <th className="text-right font-medium py-2 px-3">Lunch</th>
-                        <th className="text-right font-medium py-2 px-3">Dinner</th>
+                        <th className="text-right font-medium py-2 px-3">
+                          Lunch
+                        </th>
+                        <th className="text-right font-medium py-2 px-3">
+                          Dinner
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="font-mono">
                       {summary.daily.map((row) => (
-                        <tr key={row.date} className="border-b border-ink/5 last:border-0">
-                          <td className="py-2 px-3 font-body text-ink">{row.date.slice(8, 10)} {row.date.slice(5, 7)}</td>
-                          <td className="py-2 px-3 font-body text-ink-soft">{row.day}</td>
-                          <td className="py-2 px-3 text-right text-ink">{row.lunch}</td>
-                          <td className="py-2 px-3 text-right text-ink">{row.dinner}</td>
+                        <tr
+                          key={row.date}
+                          className="border-b border-ink/5 last:border-0"
+                        >
+                          <td className="py-2 px-3 font-body text-ink">
+                            {row.date.slice(8, 10)} {row.date.slice(5, 7)}
+                          </td>
+                          <td className="py-2 px-3 font-body text-ink-soft">
+                            {row.day}
+                          </td>
+                          <td className="py-2 px-3 text-right text-ink">
+                            {row.lunch}
+                          </td>
+                          <td className="py-2 px-3 text-right text-ink">
+                            {row.dinner}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -118,17 +163,25 @@ export default function ReportsPage() {
                   {summary.customers.map((c) => (
                     <button
                       key={c.customer_id}
-                      onClick={() => setSelectedCustomer(c.customer_id)}
+                      onClick={() => {
+                        vibrate("light");
+                        setSelectedCustomer(c.customer_id);
+                      }}
                       className="tap-scale bg-white/50 rounded-card border border-ink/10 px-4 py-3 flex items-center justify-between text-left"
                     >
                       <div>
-                        <p className="font-display font-semibold text-ink text-[15px]">{c.name}</p>
+                        <p className="font-display font-semibold text-ink text-[15px]">
+                          {c.name}
+                        </p>
                         <p className="text-[11px] text-ink-faint font-mono">
-                          F {c.full} · H {c.half} · C {c.chapati} · {c.total} total
+                          F {c.full} · H {c.half} · C {c.chapati} · {c.total}{" "}
+                          total
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-semibold text-brand">{formatCurrency(c.amount)}</span>
+                        <span className="font-mono font-semibold text-brand">
+                          {formatCurrency(c.amount)}
+                        </span>
                         <ChevronRight size={16} className="text-ink-faint" />
                       </div>
                     </button>
